@@ -35,11 +35,10 @@
       <h1><span class="brandword">Leads</span>, aprenda ECG jogando</h1>
       <p class="lead">Entre na lista e receba primeiro o convite do piloto + novidades do lançamento.</p>
 
-      <!-- Substitua o action pelo seu endpoint do Formspree -->
-      <form id="signup" action="https://formspree.io/f/SEU_ENDPOINT_AQUI" method="POST">
-        <input type="email" name="email" placeholder="seuemail@exemplo.com" required />
-        <button type="submit">Quero participar</button>
-      </form>
+      <form name="cadastro" method="POST" data-netlify="true">
+  <input type="email" name="email" placeholder="seuemail@exemplo.com" required />
+  <button type="submit">Quero participar</button>
+</form>
 
       <small class="consent">
         Ao enviar, você concorda com a nossa <a href="politica.html">Política de Privacidade</a>.
