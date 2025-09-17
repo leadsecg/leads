@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Leads — aprenda ECG jogando</title>
+  <meta name="description" content="Entre na lista e receba o convite do piloto do Leads.">
+  <style>
+    :root{--red:#8B0000;--ink:#111;--muted:#666;--bg:#fff}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+    header,footer{border-bottom:1px solid #eee}
+    .wrap{max-width:920px;margin:0 auto;padding:20px}
+    .brand{color:var(--red);font-weight:900;font-size:28px}
+    .hero{display:grid;gap:18px;padding:40px 0}
+    h1{font-size:clamp(28px,4vw,44px);line-height:1.1;margin:0;font-weight:900}
+    h1 .brandword{color:var(--red)}
+    p.lead{color:var(--muted);font-size:clamp(16px,2.2vw,18px);margin:8px 0 0}
+    form{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+    input[type=email]{flex:1 1 320px;min-width:260px;padding:14px 16px;border:2px solid var(--red);border-radius:12px;font-size:16px;outline:none}
+    button{padding:14px 22px;border:none;border-radius:12px;font-weight:900;background:var(--red);color:#fff;cursor:pointer;box-shadow:0 6px 20px rgba(139,0,0,.18)}
+    small.consent{color:var(--muted);display:block;margin-top:6px}
+    small.consent a{color:var(--red);text-decoration:none}
+    .status{margin-top:10px;font-weight:700}
+    footer{border-top:1px solid #eee;margin-top:40px}
+    .foot{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+    .link{color:var(--red);text-decoration:none;font-weight:700}
+  </style>
+</head>
+<body>
+  <header><div class="wrap"><div class="brand">Leads</div></div></header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1><span class="brandword">Leads</span>, aprenda ECG jogando</h1>
+      <p class="lead">Entre na lista e receba primeiro o convite do piloto + novidades do lançamento.</p>
+
+      <!-- Substitua o action pelo seu endpoint do Formspree -->
+      <form id="signup" action="https://formspree.io/f/SEU_ENDPOINT_AQUI" method="POST">
+        <input type="email" name="email" placeholder="seuemail@exemplo.com" required />
+        <button type="submit">Quero participar</button>
+      </form>
+
+      <small class="consent">
+        Ao enviar, você concorda com a nossa <a href="politica.html">Política de Privacidade</a>.
+      </small>
+
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <div>© <span id="y"></span> Leads</div>
+      <nav><a class="link" href="politica.html">Política de Privacidade</a></nav>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+    const form = document.getElementById('signup');
+    const statusBox = document.getElementById('status');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      statusBox.textContent = "Enviando...";
+      try{
+        const res = await fetch(form.action, {
+          method: "POST",
+          body: new FormData(form),
+          headers: { "Accept": "application/json" }
+        });
+        if (res.ok){ statusBox.style.color="green"; statusBox.textContent="Obrigado! Você entrou para a fila do piloto."; form.reset(); }
+        else { statusBox.style.color="crimson"; statusBox.textContent="Falha ao enviar. Tente novamente."; }
+      } catch {
+        statusBox.style.color="crimson"; statusBox.textContent="Sem conexão. Tente outra vez.";
+      }
+    });
+  </script>
+</body>
+</html>
